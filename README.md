@@ -57,6 +57,9 @@ The conversation has a history, and if we keep track of that history, then with 
 
 ### Get Files
 
+We need to give our agent the ability to do stuff. 
+We'll start with giving it the ability to list the contents of a directory and see the file's metadata (name and size).
+
 ### Get File Content
 
 ### Write File
