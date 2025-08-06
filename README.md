@@ -64,6 +64,16 @@ We'll start with giving it the ability to list the contents of a directory and s
 
 ### Write File
 
+### Run Python
+
 ## Ch 3. Functions Calling
+
+### System Prompt
+
+### Function Declaration
+
+### More Declarations
+
+### Calling
 
 ## Ch 4. Agents

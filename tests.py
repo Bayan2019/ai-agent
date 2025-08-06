@@ -1,11 +1,15 @@
 import unittest
 from functions.get_files_info import get_files_info
 from functions.get_file_content import get_file_content
+from functions.write_file import write_file
+from run_python import run_python_file
 
 class TestGetFilesInfo(unittest.TestCase):
     def setUp(self):
         self.function_files_info = get_files_info
         self.function_file_content = get_file_content
+        self.function_write_file = write_file
+        self.python = run_python_file
 
     def test_root(self):
         result = self.function_files_info("calculator", ".")
@@ -63,6 +67,37 @@ class TestGetFilesInfo(unittest.TestCase):
         result = self.function_file_content("calculator", "pkg/does_not_exist.py")
         print(result)
 
+    def test_write_lorem(self):
+        result = self.function_write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum")
+        print(result)
+
+    def test_write_morelorem(self):
+        result = self.function_write_file("calculator", "pkg/morelorem.txt", "lorem ipsum dolor sit amet")
+        print(result)
+
+    def test_write_temp(self):
+        result = self.function_write_file("calculator", "/tmp/temp.txt", "this shoul not be allowed")
+        print(result)
+
+    def test_python_main(self):
+        result = self.python("calculator", "main.py")
+        print(result)
+
+    def test_python_main_args(self):
+        result = self.python("calculator", "main.py", ["3 + 5"])
+        print(result)
+
+    def test_python_tests(self):
+        result = self.python("calculator", "tests.py")
+        print(result)
+
+    def test_python_outside(self):
+        result = self.python("calculator", "../main.py")
+        print(result)
+
+    def test_python_nonexistent(self):
+        result = self.python("calculator", "nonexistent.py")
+        print(result)
 
 
 if __name__ == "__main__":
