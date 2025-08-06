@@ -72,6 +72,18 @@ We'll start with giving it the ability to list the contents of a directory and s
 
 ### Function Declaration
 
+So we've written a bunch of functions that are LLM friendly (text in, text out), but how does an LLM actually call a function?
+
+Well the answer is that... it doesn't. At least not directly. It works like this:
+
+1. We tell the LLM which functions are available to it
+2. We give it a prompt
+3. It describes which function it wants to call, and what arguments to pass to it
+4. We call that function with the arguments it provided
+5. We return the result to the LLM
+
+We're using the LLM as a decision-making engine, but we're still the ones running the code.
+
 ### More Declarations
 
 ### Calling
